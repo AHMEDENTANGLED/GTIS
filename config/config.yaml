@@ -1,0 +1,24 @@
+project:
+  name: GTIS
+  version: 1.0
+
+browser:
+  headless: false
+  timeout: 30000
+  slow_mo: 100
+
+scraper:
+  retries: 3
+  delay_between_requests: 2
+  save_every: 50
+
+product:
+  hsn: "0711"
+  keyword: "gherkins"
+
+output:
+  exports_folder: "data/exports"
+  imports_folder: "data/imports"
+
+logging:
+  level: "INFO"

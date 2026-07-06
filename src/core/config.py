@@ -1,0 +1,28 @@
+from pathlib import Path
+import yaml
+
+
+class Config:
+
+    def __init__(self):
+
+        root = Path(__file__).resolve().parents[2]
+
+        config_path = root / "config" / "config.yaml"
+
+        with open(config_path, "r", encoding="utf-8") as f:
+
+            self.data = yaml.safe_load(f)
+
+    def get(self, *keys):
+
+        value = self.data
+
+        for key in keys:
+
+            value = value[key]
+
+        return value
+
+
+config = Config()
